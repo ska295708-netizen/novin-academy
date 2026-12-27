@@ -5,7 +5,7 @@
 <h1 align="center">Novin Academy</h1>
 
 <p align="center">
-  <strong>A self-contained AI tutoring studio with structured JSON state, a local MCP server, and 46 MB offline bilingual (Persian + English) CPU TTS.</strong>
+  <strong>A friendly, self-contained AI tutoring studio with structured JSON state, a local MCP server, and 46 MB offline bilingual (Persian + English) CPU TTS.</strong>
 </p>
 
 <p align="center">
@@ -15,14 +15,26 @@
   <img src="https://img.shields.io/badge/License-Apache--2.0-lightgrey" alt="License">
 </p>
 
-> **No GPU. No cloud TTS bills. No fragile Markdown edits.**  
-> Double-click `start.bat` (or run `./start.sh`), open the local web UI, or connect the zero-dependency MCP server to Claude Code, Codex, Gemini CLI, or Antigravity.
+<p align="center">
+  <img src="assets/classroom-preview.png" alt="Novin Academy Classroom UI" width="100%">
+</p>
+
+> **No GPU. No cloud TTS bills. No technical jargon for learners.**  
+> Double-click `start.bat` (or run `./start.sh`), open the cheerful local classroom UI, or connect the zero-dependency MCP server to Claude Code, Codex, Gemini CLI, or Antigravity.
+
+---
+
+## Key Features
+
+- **Cheerful, Beginner-Friendly Web Classroom:** Bright pastel RTL interface with zero developer jargon, clear tabs (**Classroom**, **Teacher Voice**, **How to Use Guide**), progress bars per topic, and full **delete support** (with confirmation) for classes, topics, and active exercises.
+- **46 MB Offline Bilingual TTS (`tiny-ava v2`):** Bundled right inside `models/tiny-ava/` — speaks natural Persian, English, and mixed sentences **20–30× faster than real time on CPU**. Choose between 4 voices (`mana`, `parisa`, `en_f2`, `voa_man`) and playback speeds.
+- **Structured JSON State Engine (`core/state.py`):** Reliable atomic storage for courses, hint ladder (`H0–H6`), spaced repetition intervals, and **hard exam locks** (prevents leaking hints during independent assessments) plus read-only Obsidian Markdown export.
+- **Zero-Dependency MCP Server (`novin_mcp.py`):** 9 ready-to-use stdio JSON-RPC 2.0 tools so any MCP-compatible AI agent can speak aloud and manage course progress safely.
+- **One-Click Launch:** `start.bat` (Windows) and `start.sh` (macOS/Linux) check Python, install dependencies only if missing, start the server, and open your browser automatically.
 
 ---
 
 ## Why Novin Academy?
-
-Most AI tutoring prompts break down over time because they rely on the LLM to manually edit Markdown state files, leak answers during exams, and cannot speak naturally in mixed-language lessons.
 
 | Feature | Plain Chat / Prompt Pack | Novin Academy |
 | --- | --- | --- |
@@ -30,7 +42,7 @@ Most AI tutoring prompts break down over time because they rely on the LLM to ma
 | **Exam integrity** | Relies on prompt memory | Hard-coded assessment lock (`PermissionError` on hints during exams) |
 | **Voice narration** | Text-only or paid cloud API | Bundled `tiny-ava v2` ONNX (**46 MB**, **20–30× real-time on CPU**, FA + EN) |
 | **Agent integration** | Copy/paste prompts | Local **MCP Server** (`novin_mcp.py`, 9 tools, zero extra dependencies) |
-| **Non-technical setup** | Terminal commands | One-click `start.bat` / `start.sh` auto-launcher |
+| **Non-technical setup** | Terminal commands | One-click `start.bat` / `start.sh` + cheerful web UI with built-in guide |
 
 ---
 
@@ -85,16 +97,17 @@ When voice mode is enabled, the tutor separates:
 
 ```text
 novin-academy/
-  start.bat / start.sh      # One-click launchers
-  AGENTS.md                 # Concise tutor protocol (dual text + voice output)
-  novin_mcp.py              # Zero-dependency stdio MCP server
-  demo_tts.py               # Quick offline bilingual TTS test
-  core/state.py             # Structured JSON state + spaced repetition engine
-  roles/                    # Mentor & isolated Examiner role specs
-  voice/                    # tiny-ava v2 ONNX runtime engine + CLI
-  web/                      # Zero-dependency local web server + RTL UI
-  models/tiny-ava/          # Bundled offline TTS + G2P + EN lexicon (~46 MB)
-  tests/                    # Unit tests (state engine + MCP lifecycle)
+  assets/classroom-preview.png  # Web UI preview screenshot
+  start.bat / start.sh          # One-click launchers
+  AGENTS.md                     # Concise tutor protocol (dual text + voice output)
+  novin_mcp.py                  # Zero-dependency stdio MCP server
+  demo_tts.py                   # Quick offline bilingual TTS test
+  core/state.py                 # Structured JSON state + spaced repetition engine
+  roles/                        # Mentor & isolated Examiner role specs
+  voice/                        # tiny-ava v2 ONNX runtime engine + CLI
+  web/                          # Zero-dependency local web server + cheerful RTL UI
+  models/tiny-ava/              # Bundled offline TTS + G2P + EN lexicon (~46 MB)
+  tests/                        # Unit tests (state engine + MCP lifecycle)
 ```
 
 ---
