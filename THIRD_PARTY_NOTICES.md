@@ -13,4 +13,4 @@ Novin Academy bundles and adapts components from the following open-source proje
   - `mehdi-hf/persian-g2p-tiny` (MIT)
 
 ## 2. Pedagogical Design Inspiration
-- Inspired in part by `SenPai Academy` (Apache-2.0) — hint ladder, separation of practice vs. independent assessment, and spaced repetition concepts.
+- Inspired in part by [`SenPai Academy`](https://github.com/MatinSenPai/senpai-academy) (Apache-2.0) — hint ladder, separation of practice vs. independent assessment, and spaced repetition concepts.

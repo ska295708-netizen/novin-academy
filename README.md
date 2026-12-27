@@ -116,7 +116,7 @@ novin-academy/
 
 - **Code License:** Apache-2.0 — see [LICENSE](LICENSE).
 - **Bundled TTS Model Weights (`tiny-ava v2`):** CC BY 4.0 — powered by `tiny-ava` (Mehdi Allahyari / OncillaAI). Full credits and upstream notices in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-- Pedagogical concepts (hint ladder, spaced repetition, practice/assessment split) inspired in part by `SenPai Academy` (Apache-2.0).
+- Pedagogical concepts (hint ladder, spaced repetition, practice/assessment split) inspired in part by [`SenPai Academy`](https://github.com/MatinSenPai/senpai-academy) (Apache-2.0).
 
 ---
 

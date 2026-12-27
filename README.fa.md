@@ -42,6 +42,7 @@ python web/server.py --open
 
 - کد پروژه: **Apache-2.0** ([LICENSE](LICENSE))
 - جزئیات و ارجاعات مدل‌های third-party (`tiny-ava` تحت **CC BY 4.0**): [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+- ایده‌های آموزشی (نردبان سرنخ، مرور فاصله‌دار و تفکیک تمرین از آزمون) با الهام از پروژه متن‌باز [SenPai Academy](https://github.com/MatinSenPai/senpai-academy) (مجوز Apache-2.0).
 
 ---
 
