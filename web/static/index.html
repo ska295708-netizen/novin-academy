@@ -1,0 +1,1100 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نوین آکادمی · کلاس درس هوشمند و شاد</title>
+  <style>
+    :root {
+      --bg-1: #eef6ff;
+      --bg-2: #fff7ed;
+      --bg-3: #f0fdf9;
+      --card: #ffffff;
+      --soft: #f5f7fc;
+      --border: #e3e8f4;
+      --text: #1f2937;
+      --muted: #64748b;
+      --primary: #5b5ce6;
+      --primary-dark: #4344c9;
+      --teal: #0ea5a4;
+      --amber: #f59e0b;
+      --green: #10b981;
+      --rose: #f43f5e;
+      --shadow: 0 10px 28px rgba(31, 41, 55, 0.07);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Vazirmatn", "IRANSans", "Segoe UI", Tahoma, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, #dbeafe 0%, transparent 40%),
+        radial-gradient(circle at 90% 15%, #ffedd5 0%, transparent 38%),
+        radial-gradient(circle at 80% 90%, #ccfbf1 0%, transparent 40%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #5b5ce6, #0ea5a4);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      box-shadow: 0 6px 16px rgba(91, 92, 230, 0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1.2rem; font-weight: 800; }
+    .brand p { margin: 0; font-size: 0.82rem; color: var(--muted); }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--soft);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-tab.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Layout */
+    .shell {
+      max-width: 1260px;
+      margin: 22px auto;
+      padding: 0 18px 40px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .shell { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Sidebar Classes */
+    .class-list { display: flex; flex-direction: column; gap: 10px; }
+    .class-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 12px;
+      border-radius: 16px;
+      border: 2px solid transparent;
+      background: var(--soft);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .class-card:hover { transform: translateY(-1px); border-color: #cbd5e1; }
+    .class-card.active {
+      background: linear-gradient(135deg, #eef2ff, #ecfeff);
+      border-color: var(--primary);
+    }
+    .class-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      color: #fff;
+    }
+    .class-info { flex: 1; min-width: 0; }
+    .class-name {
+      font-weight: 800;
+      font-size: 0.94rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .class-meta { font-size: 0.78rem; color: var(--muted); }
+    .icon-del {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+    .icon-del:hover { background: #ffe4e6; color: var(--rose); }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 13px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.12s, box-shadow 0.15s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #5b5ce6, #7c3aed);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(91, 92, 230, 0.25);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #4b4cd6, #6d28d9); }
+    .btn-teal {
+      background: linear-gradient(135deg, #0ea5a4, #14b8a6);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(14, 165, 164, 0.22);
+    }
+    .btn-green {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(16, 185, 129, 0.22);
+    }
+    .btn-amber {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+    .btn-soft {
+      background: var(--soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: #ffe4e6;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+    }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 7px 12px; font-size: 0.84rem; border-radius: 10px; }
+
+    /* Hero Banner */
+    .hero {
+      border-radius: 22px;
+      padding: 22px 24px;
+      color: #fff;
+      background: linear-gradient(125deg, #5b5ce6 0%, #0ea5a4 65%, #10b981 100%);
+      box-shadow: 0 12px 26px rgba(91, 92, 230, 0.22);
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero h2 { margin: 0 0 4px; font-size: 1.45rem; font-weight: 800; }
+    .hero p { margin: 0; opacity: 0.92; font-size: 0.95rem; }
+    .hero-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 16px;
+      padding: 10px 16px;
+      text-align: center;
+      min-width: 96px;
+    }
+    .stat-pill strong { display: block; font-size: 1.35rem; line-height: 1.2; }
+    .stat-pill span { font-size: 0.78rem; opacity: 0.95; }
+
+    /* Exercise Board */
+    .board {
+      border: 2px dashed #c7d2fe;
+      background: linear-gradient(180deg, #f8faff, #ffffff);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .pill-practice { background: #e0f2fe; color: #0369a1; }
+    .pill-exam { background: #fef3c7; color: #b45309; }
+    .pill-done { background: #d1fae5; color: #047857; }
+    .question-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 14px 0 18px;
+      color: #111827;
+    }
+    .action-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* Inputs */
+    label { display: block; font-size: 0.88rem; font-weight: 700; margin: 10px 0 5px; color: #334155; }
+    input, textarea, select {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--primary); }
+    textarea { min-height: 92px; resize: vertical; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    /* Topic cards */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .topic-card {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .topic-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .topic-name { font-weight: 800; font-size: 0.96rem; }
+    .progress-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0ea5a4, #10b981);
+      transition: width 0.3s ease;
+    }
+
+    /* Voice Studio */
+    .voices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .voice-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.16s;
+    }
+    .voice-card.active {
+      border-color: var(--primary);
+      background: #eef2ff;
+      box-shadow: 0 4px 12px rgba(91, 92, 230, 0.14);
+    }
+    .voice-emoji { font-size: 1.7rem; display: block; margin-bottom: 4px; }
+    .voice-name { font-weight: 800; font-size: 0.92rem; }
+    .voice-desc { font-size: 0.78rem; color: var(--muted); }
+
+    .speed-group { display: flex; gap: 8px; margin: 8px 0 14px; }
+    .speed-btn {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .speed-btn.active { border-color: var(--teal); background: #ccfbf1; color: #0f766e; }
+
+    audio { width: 100%; margin-top: 14px; border-radius: 12px; }
+
+    /* Guide */
+    .guide-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .guide-step {
+      border-radius: 18px;
+      padding: 18px;
+      background: linear-gradient(180deg, #ffffff, #f8fafc);
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+    }
+    .step-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #5b5ce6, #0ea5a4);
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+    }
+    .guide-step h3 { margin: 0 0 6px; font-size: 1rem; }
+    .guide-step p { margin: 0; font-size: 0.88rem; color: #475569; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      place-items: center;
+      z-index: 50;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+    }
+    .modal h3 { margin: 0 0 8px; font-size: 1.15rem; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 60;
+      background: #1f2937;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: all 0.25s ease;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.good { background: #059669; }
+    .toast.bad { background: #e11d48; }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 0.86rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">🎓</div>
+      <div>
+        <h1>نوین آکادمی</h1>
+        <p>کلاس درس هوشمند، شاد و سخنگو</p>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="class" onclick="switchTab('class')">📚 کلاس درس</button>
+      <button class="nav-tab" data-tab="voice" onclick="switchTab('voice')">🎙 صدای معلم</button>
+      <button class="nav-tab" data-tab="guide" onclick="switchTab('guide')">❓ راهنمای استفاده</button>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <!-- Sidebar: Classes -->
+    <aside>
+      <div class="card">
+        <div class="card-title">
+          <span>کلاس‌های من</span>
+          <button class="btn btn-primary btn-sm" onclick="openNewClassModal()">+ کلاس جدید</button>
+        </div>
+        <div id="classList" class="class-list"></div>
+      </div>
+
+      <div class="card" style="background: linear-gradient(160deg, #fffbeb, #fef3c7); border-color: #fde68a;">
+        <div class="card-title" style="margin-bottom:6px;">
+          <span>💡 نکته سریع</span>
+        </div>
+        <p style="margin:0; font-size:0.86rem; color:#78350f;">
+          هر موضوعی که دوست داری یاد بگیری (زبان، برنامه‌نویسی، درس مدرسه) را به‌عنوان یک <strong>کلاس</strong> بساز و قدم‌به‌قدم تمرین کن.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <section>
+      <!-- TAB 1: CLASSROOM -->
+      <div id="tab-class">
+        <div id="emptyState" class="card hidden" style="text-align:center; padding:42px 24px;">
+          <div style="font-size:3rem; margin-bottom:8px;">✨</div>
+          <h2 style="margin:0 0 8px;">اولین کلاست را بساز!</h2>
+          <p class="muted" style="margin:0 0 18px;">یک نام ساده انتخاب کن و یادگیری را همین حالا شروع کن.</p>
+          <button class="btn btn-primary" onclick="openNewClassModal()">+ ساخت اولین کلاس</button>
+        </div>
+
+        <div id="activeClassView">
+          <div class="hero">
+            <div>
+              <h2 id="heroTitle">در حال بارگذاری...</h2>
+              <p id="heroGoal">...</p>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-pill"><strong id="statSessions">0</strong><span>جلسه تمام‌شده</span></div>
+              <div class="stat-pill"><strong id="statTopics">0</strong><span>مبحث</span></div>
+              <div class="stat-pill"><strong id="statDue">0</strong><span>آماده مرور</span></div>
+            </div>
+          </div>
+
+          <!-- Current Exercise Board -->
+          <div class="card">
+            <div class="card-title">
+              <span>تخته تمرین فعلی</span>
+              <span id="modeBadge" class="pill pill-practice hidden">تمرین دوستانه</span>
+            </div>
+
+            <div id="exerciseBoard" class="board">
+              <div class="question-text" id="exercisePrompt">هنوز تمرینی روی تخته نیست.</div>
+              <div class="muted" id="exerciseHelpInfo" style="margin-bottom:14px;"></div>
+              <div class="action-bar" id="exerciseActions"></div>
+            </div>
+
+            <details style="margin-top:14px;">
+              <summary style="cursor:pointer; font-weight:700; color:var(--primary); font-size:0.9rem;">
+                ➕ اضافه کردن تمرین یا سؤال جدید به این کلاس
+              </summary>
+              <div style="margin-top:12px;">
+                <div class="grid-2">
+                  <div>
+                    <label>نام مبحث (مثلاً: متغیرها یا مکالمه سفر)</label>
+                    <input id="newTaskTopic" placeholder="نام کوتاه مبحث">
+                  </div>
+                  <div>
+                    <label>نوع فعالیت</label>
+                    <select id="newTaskMode">
+                      <option value="practice">تمرین دوستانه (با امکان سرنخ)</option>
+                      <option value="assessment">آزمون خودسنجی (بدون سرنخ)</option>
+                    </select>
+                  </div>
+                </div>
+                <label>سؤال یا تمرین</label>
+                <textarea id="newTaskPrompt" placeholder="مثلاً: یک جمله ساده برای سفارش قهوه بنویس."></textarea>
+                <div style="margin-top:10px;">
+                  <button class="btn btn-primary" onclick="addTask()">گذاشتن روی تخته تمرین</button>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Topics inside this class -->
+          <div class="card">
+            <div class="card-title">
+              <span>مبحث‌های این کلاس</span>
+              <span class="muted">میزان پیشرفت هر بخش</span>
+            </div>
+            <div id="topicsGrid" class="topics-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: VOICE STUDIO -->
+      <div id="tab-voice" class="hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>🎙 صدای معلم (خواندن فارسی و انگلیسی)</span>
+            <span class="pill pill-done">آماده و آفلاین</span>
+          </div>
+          <p class="muted" style="margin-top:0;">
+            هر جمله‌ای را بنویس تا معلم با صدای طبیعی برایت بخواند. حتی می‌توانی جمله‌های ترکیبی فارسی و انگلیسی بنویسی!
+          </p>
+
+          <label>متن برای خواندن</label>
+          <textarea id="voiceText">سلام! به نوین آکادمی خوش آمدی. امروز قرار است یک مبحث جدید را قدم‌به‌قدم و خیلی ساده یاد بگیریم. آماده‌ای شروع کنیم؟</textarea>
+
+          <label>انتخاب صدای معلم</label>
+          <div class="voices-grid" id="voiceGrid">
+            <div class="voice-card active" data-voice="mana" onclick="pickVoice('mana')">
+              <span class="voice-emoji">👩‍🏫</span>
+              <div class="voice-name">خانم مانا</div>
+              <div class="voice-desc">فارسی طبیعی و گرم</div>
+            </div>
+            <div class="voice-card" data-voice="parisa" onclick="pickVoice('parisa')">
+              <span class="voice-emoji">🧑‍💼</span>
+              <div class="voice-name">خانم پریسا</div>
+              <div class="voice-desc">فارسی روان و شفاف</div>
+            </div>
+            <div class="voice-card" data-voice="en_f2" onclick="pickVoice('en_f2')">
+              <span class="voice-emoji">🇺🇸</span>
+              <div class="voice-name">مایا</div>
+              <div class="voice-desc">انگلیسی آمریکایی</div>
+            </div>
+            <div class="voice-card" data-voice="voa_man" onclick="pickVoice('voa_man')">
+              <span class="voice-emoji">👨‍🏫</span>
+              <div class="voice-name">آقای گوینده</div>
+              <div class="voice-desc">صدای مرد</div>
+            </div>
+          </div>
+
+          <label>سرعت خواندن</label>
+          <div class="speed-group">
+            <button class="speed-btn" data-speed="0.85" onclick="pickSpeed(0.85)">🐢 آرام</button>
+            <button class="speed-btn active" data-speed="1.0" onclick="pickSpeed(1.0)">🚶 عادی</button>
+            <button class="speed-btn" data-speed="1.2" onclick="pickSpeed(1.2)">🚀 کمی تند</button>
+          </div>
+
+          <button id="playVoiceBtn" class="btn btn-teal btn-block" onclick="speakText()">
+            ▶ پخش صدا
+          </button>
+          <audio id="audioPlayer" controls></audio>
+        </div>
+      </div>
+
+      <!-- TAB 3: FRIENDLY GUIDE -->
+      <div id="tab-guide" class="hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>✨ راهنمای ساده استفاده از نوین آکادمی</span>
+          </div>
+          <p class="muted" style="margin-top:0;">
+            این برنامه مثل یک دفترچه کلاس و معلم صوتی کنار دست توست. در سه قدم ساده می‌توانید شروع کنید:
+          </p>
+
+          <div class="guide-steps">
+            <div class="guide-step">
+              <div class="step-badge">۱</div>
+              <h3>یک کلاس بساز</h3>
+              <p>از منوی سمت راست دکمه <strong>«+ کلاس جدید»</strong> را بزن. فقط یک نام (مثلاً «انگلیسی سفر» یا «پایتون مقدماتی») و هدفت را بنویس. تمام!</p>
+            </div>
+
+            <div class="guide-step">
+              <div class="step-badge">۲</div>
+              <h3>تمرین بگذار، بشنو و جواب بده</h3>
+              <p>روی تخته تمرین می‌توانی با <strong>«🔊 بشنو»</strong> سؤال را با صدای معلم گوش بدهی، اگر گیر کردی <strong>«💡 یک سرنخ»</strong> بگیری و در پایان <strong>«✅ انجام شد»</strong> را بزنی.</p>
+            </div>
+
+            <div class="guide-step">
+              <div class="step-badge">۳</div>
+              <h3>پیشرفت و مرور هوشمند</h3>
+              <p>برنامه به‌صورت خودکار می‌داند چه مبحث‌هایی را تمام کرده‌ای و کی وقت مرور دوباره است. هر وقت هم خواستی، با آیکون <strong>🗑</strong> می‌توانی یک کلاس، مبحث یا تمرین را حذف کنی.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>تفاوت «تمرین دوستانه» و «آزمون خودسنجی» چیست؟</span></div>
+          <div class="grid-2">
+            <div style="background:#e0f2fe; border-radius:14px; padding:14px;">
+              <strong style="color:#0369a1;">🟢 تمرین دوستانه</strong>
+              <p style="margin:6px 0 0; font-size:0.88rem; color:#0c4a6e;">
+                وقتی در حال یادگیری هستی. هر وقت گیر کردی می‌توانی یک سرنخ کوچک بگیری تا خودت به جواب برسی.
+              </p>
+            </div>
+            <div style="background:#fef3c7; border-radius:14px; padding:14px;">
+              <strong style="color:#b45309;">🟡 آزمون خودسنجی</strong>
+              <p style="margin:6px 0 0; font-size:0.88rem; color:#78350f;">
+                برای اینکه ببینی یک مبحث را بدون کمک بلدی یا نه. در این حالت سرنخ قفل می‌شود، مگر اینکه خودت آن را به تمرین تبدیل کنی.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="background:linear-gradient(135deg,#eef2ff,#f0fdfa); border-color:#c7d2fe;">
+          <div class="card-title"><span>پیشنهاد برای یادگیری سریع‌تر</span></div>
+          <p style="margin:0; font-size:0.9rem; color:#334155;">
+            اگر از بخش <strong>«صدای معلم»</strong> استفاده کنی، همه‌چیز <strong>بدون نیاز به اینترنت</strong> روی کامپیوتر خودت پخش می‌شود و حتی کلمات انگلیسی داخل جمله‌های فارسی را هم درست تلفظ می‌کند!
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Create New Class -->
+  <div class="modal-backdrop" id="newClassModal">
+    <div class="modal">
+      <h3>🎉 ساخت کلاس جدید</h3>
+      <p class="muted" style="margin-top:0;">فقط نام کلاس و هدفت را بنویس تا سریع شروع کنی.</p>
+      <label>نام کلاس</label>
+      <input id="modalClassName" placeholder="مثلاً: انگلیسی سفر">
+      <label>می‌خواهی در پایان چه کاری بلد باشی؟</label>
+      <input id="modalClassGoal" placeholder="مثلاً: بتوانم در فرودگاه و رستوران راحت صحبت کنم">
+      <div class="action-bar" style="margin-top:16px; justify-content:flex-end;">
+        <button class="btn btn-soft" onclick="closeNewClassModal()">انصراف</button>
+        <button class="btn btn-primary" onclick="createClass()">ساخت کلاس</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm Delete -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal">
+      <h3>🗑 مطمئنی می‌خواهی حذف کنی؟</h3>
+      <p id="confirmText" class="muted" style="margin:8px 0 18px;"></p>
+      <div class="action-bar" style="justify-content:flex-end;">
+        <button class="btn btn-soft" onclick="closeConfirm()">نه، نگه دار</button>
+        <button class="btn btn-danger" id="confirmYesBtn">بله، حذف کن</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const AVATAR_COLORS = [
+      "linear-gradient(135deg,#6366f1,#8b5cf6)",
+      "linear-gradient(135deg,#0ea5a4,#10b981)",
+      "linear-gradient(135deg,#f59e0b,#f97316)",
+      "linear-gradient(135deg,#ec4899,#f43f5e)",
+      "linear-gradient(135deg,#3b82f6,#06b6d4)",
+    ];
+    const AVATAR_EMOJIS = ["🚀", "🎨", "📘", "🧩", "🌱", "💡", "🎯"];
+
+    let currentClassId = null;
+    let currentData = null;
+    let selectedVoice = "mana";
+    let selectedSpeed = 1.0;
+    let pendingConfirmFn = null;
+
+    function showToast(msg, kind = "") {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast show " + kind;
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { el.className = "toast"; }, 3200);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      ["class", "voice", "guide"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+      });
+    }
+
+    function openNewClassModal() {
+      document.getElementById("modalClassName").value = "";
+      document.getElementById("modalClassGoal").value = "";
+      document.getElementById("newClassModal").classList.add("open");
+      setTimeout(() => document.getElementById("modalClassName").focus(), 60);
+    }
+    function closeNewClassModal() {
+      document.getElementById("newClassModal").classList.remove("open");
+    }
+
+    function askConfirm(text, onYes) {
+      document.getElementById("confirmText").textContent = text;
+      pendingConfirmFn = onYes;
+      document.getElementById("confirmModal").classList.add("open");
+    }
+    function closeConfirm() {
+      document.getElementById("confirmModal").classList.remove("open");
+      pendingConfirmFn = null;
+    }
+    document.getElementById("confirmYesBtn").onclick = async () => {
+      const fn = pendingConfirmFn;
+      closeConfirm();
+      if (fn) await fn();
+    };
+
+    async function api(url, opts = {}) {
+      const r = await fetch(url, {
+        headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
+        ...opts,
+      });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || "مشکلی پیش آمد. دوباره تلاش کن.");
+      return data;
+    }
+
+    function friendlyStatus(level) {
+      if (level >= 4) return { label: "عالی و مسلط 🌟", pct: 100 };
+      if (level === 3) return { label: "یاد گرفته شده ✅", pct: 80 };
+      if (level === 2) return { label: "در حال تمرین 💪", pct: 55 };
+      if (level === 1) return { label: "آشنا شده 🌱", pct: 30 };
+      return { label: "شروع تازه ✨", pct: 15 };
+    }
+
+    function pickClassStyle(idx) {
+      return {
+        bg: AVATAR_COLORS[idx % AVATAR_COLORS.length],
+        emoji: AVATAR_EMOJIS[idx % AVATAR_EMOJIS.length],
+      };
+    }
+
+    async function loadClasses(selectId = null) {
+      const { courses } = await api("/api/courses");
+      const list = document.getElementById("classList");
+      list.innerHTML = "";
+
+      if (!courses.length) {
+        currentClassId = null;
+        currentData = null;
+        document.getElementById("emptyState").classList.remove("hidden");
+        document.getElementById("activeClassView").classList.add("hidden");
+        list.innerHTML = '<div class="muted" style="text-align:center; padding:10px;">هنوز کلاسی نداری.</div>';
+        return;
+      }
+
+      document.getElementById("emptyState").classList.add("hidden");
+      document.getElementById("activeClassView").classList.remove("hidden");
+
+      const exists = courses.some(c => c.course_id === (selectId || currentClassId));
+      const target = exists ? (selectId || currentClassId) : courses[0].course_id;
+
+      courses.forEach((c, idx) => {
+        const st = pickClassStyle(idx);
+        const card = document.createElement("div");
+        card.className = "class-card" + (c.course_id === target ? " active" : "");
+        card.innerHTML = `
+          <div class="class-avatar" style="background:${st.bg}">${st.emoji}</div>
+          <div class="class-info">
+            <div class="class-name">${escapeHtml(c.title)}</div>
+            <div class="class-meta">${c.closed_sessions} جلسه انجام‌شده</div>
+          </div>
+          <button class="icon-del" title="حذف این کلاس">🗑</button>
+        `;
+        card.onclick = (e) => {
+          if (e.target.closest(".icon-del")) return;
+          selectClass(c.course_id);
+        };
+        card.querySelector(".icon-del").onclick = (e) => {
+          e.stopPropagation();
+          askConfirm(`کلاس «${c.title}» و تمام تمرین‌هایش حذف شوند؟`, async () => {
+            await api(`/api/courses/${encodeURIComponent(c.course_id)}`, { method: "DELETE" });
+            showToast("کلاس حذف شد.", "good");
+            await loadClasses();
+          });
+        };
+        list.appendChild(card);
+      });
+
+      await selectClass(target);
+    }
+
+    async function selectClass(id) {
+      currentClassId = id;
+      const data = await api(`/api/courses/${encodeURIComponent(id)}`);
+      currentData = data;
+      const c = data.course;
+      const skills = Object.values(c.skills || {});
+
+      document.getElementById("heroTitle").textContent = c.title;
+      document.getElementById("heroGoal").textContent = c.goal;
+      document.getElementById("statSessions").textContent = c.closed_sessions;
+      document.getElementById("statTopics").textContent = skills.length;
+      document.getElementById("statDue").textContent = data.due_reviews.length;
+
+      // Highlight active sidebar card
+      document.querySelectorAll(".class-card").forEach((el, i) => {
+        el.classList.toggle("active", el.querySelector(".class-name").textContent === c.title);
+      });
+
+      // Render Exercise Board
+      const badge = document.getElementById("modeBadge");
+      const promptEl = document.getElementById("exercisePrompt");
+      const infoEl = document.getElementById("exerciseHelpInfo");
+      const actions = document.getElementById("exerciseActions");
+      actions.innerHTML = "";
+
+      if (c.pending) {
+        const isExam = c.pending.mode === "assessment";
+        badge.className = "pill " + (isExam ? "pill-exam" : "pill-practice");
+        badge.textContent = isExam ? "🟡 آزمون خودسنجی" : "🟢 تمرین دوستانه";
+        badge.classList.remove("hidden");
+
+        promptEl.textContent = c.pending.prompt.replace(/`/g, "");
+        infoEl.textContent = c.pending.highest_hint > 0
+          ? `مبحث: ${c.pending.skill_id} · تا الان ${c.pending.highest_hint} سرنخ گرفته‌ای`
+          : `مبحث: ${c.pending.skill_id} · بدون سرنخ`;
+
+        const btnListen = makeBtn("🔊 بشنو", "btn btn-teal", () => readAloud(c.pending.prompt));
+        actions.appendChild(btnListen);
+
+        if (isExam) {
+          actions.appendChild(makeBtn("تبدیل به تمرین دوستانه", "btn btn-amber", switchToPractice));
+        } else {
+          const nextHint = Math.min(6, c.pending.highest_hint + 1);
+          actions.appendChild(makeBtn("💡 یک سرنخ", "btn btn-amber", () => giveHint(nextHint)));
+        }
+        actions.appendChild(makeBtn("✅ انجام شد", "btn btn-green", finishExercise));
+        actions.appendChild(makeBtn("🗑 حذف", "btn btn-danger btn-sm", () => {
+          askConfirm("این تمرین از روی تخته برداشته شود؟", async () => {
+            await api(`/api/courses/${encodeURIComponent(currentClassId)}/pending`, { method: "DELETE" });
+            showToast("تمرین حذف شد.", "good");
+            await selectClass(currentClassId);
+          });
+        }));
+      } else {
+        badge.classList.add("hidden");
+        promptEl.textContent = "آفرین! فعلاً تمرین بازی روی تخته نیست. 🎉";
+        infoEl.textContent = "می‌توانی از دکمه پایین یک تمرین یا سؤال جدید اضافه کنی.";
+      }
+
+      // Render Topics
+      const grid = document.getElementById("topicsGrid");
+      if (!skills.length) {
+        grid.innerHTML = '<div class="muted" style="grid-column:1/-1;">هنوز مبحثی در این کلاس تمام نشده. اولین تمرین را انجام بده تا اینجا نمایش داده شود!</div>';
+      } else {
+        grid.innerHTML = "";
+        skills.forEach(s => {
+          const st = friendlyStatus(s.level);
+          const card = document.createElement("div");
+          card.className = "topic-card";
+          card.innerHTML = `
+            <div class="topic-head">
+              <div class="topic-name">${escapeHtml(s.label || s.skill_id)}</div>
+              <button class="icon-del" title="حذف این مبحث">🗑</button>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${st.pct}%"></div></div>
+            <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--muted);">
+              <span>${st.label}</span>
+              <span>مرور: جلسه ${s.due_session}</span>
+            </div>
+          `;
+          card.querySelector(".icon-del").onclick = () => {
+            askConfirm(`مبحث «${s.label || s.skill_id}» از این کلاس حذف شود؟`, async () => {
+              await api(`/api/courses/${encodeURIComponent(currentClassId)}/skills/${encodeURIComponent(s.skill_id)}`, { method: "DELETE" });
+              showToast("مبحث حذف شد.", "good");
+              await selectClass(currentClassId);
+            });
+          };
+          grid.appendChild(card);
+        });
+      }
+    }
+
+    function makeBtn(label, cls, onClick) {
+      const b = document.createElement("button");
+      b.className = cls;
+      b.textContent = label;
+      b.onclick = onClick;
+      return b;
+    }
+
+    async function createClass() {
+      const title = document.getElementById("modalClassName").value.trim();
+      const goal = document.getElementById("modalClassGoal").value.trim();
+      if (!title) { showToast("لطفاً نام کلاس را بنویس.", "bad"); return; }
+      try {
+        const res = await api("/api/courses", {
+          method: "POST",
+          body: JSON.stringify({ title, goal: goal || "یادگیری گام‌به‌گام" }),
+        });
+        closeNewClassModal();
+        showToast("کلاس جدید ساخته شد! 🎉", "good");
+        await loadClasses(res.course.course_id);
+      } catch (e) {
+        showToast(e.message, "bad");
+      }
+    }
+
+    async function addTask() {
+      if (!currentClassId) return;
+      const skill = document.getElementById("newTaskTopic").value.trim();
+      const prompt = document.getElementById("newTaskPrompt").value.trim();
+      const mode = document.getElementById("newTaskMode").value;
+      if (!skill || !prompt) { showToast("نام مبحث و سؤال را پر کن.", "bad"); return; }
+      try {
+        await api(`/api/courses/${encodeURIComponent(currentClassId)}/pause`, {
+          method: "POST",
+          body: JSON.stringify({ mode, skill_id: skill, prompt }),
+        });
+        document.getElementById("newTaskTopic").value = "";
+        document.getElementById("newTaskPrompt").value = "";
+        showToast("تمرین روی تخته قرار گرفت!", "good");
+        await selectClass(currentClassId);
+      } catch (e) {
+        showToast(e.message, "bad");
+      }
+    }
+
+    async function giveHint(level) {
+      try {
+        await api(`/api/courses/${encodeURIComponent(currentClassId)}/hint`, {
+          method: "POST",
+          body: JSON.stringify({ level }),
+        });
+        showToast("یک سرنخ ثبت شد! دوباره تلاش کن 💡", "good");
+        await selectClass(currentClassId);
+      } catch (e) {
+        showToast("در آزمون خودسنجی ابتدا باید آن را به تمرین دوستانه تبدیل کنی.", "bad");
+      }
+    }
+
+    async function switchToPractice() {
+      try {
+        await api(`/api/courses/${encodeURIComponent(currentClassId)}/switch-practice`, { method: "POST", body: "{}" });
+        showToast("حالا این یک تمرین دوستانه است؛ می‌توانی سرنخ بگیری.", "good");
+        await selectClass(currentClassId);
+      } catch (e) {
+        showToast(e.message, "bad");
+      }
+    }
+
+    async function finishExercise() {
+      if (!currentData || !currentData.course.pending) return;
+      const p = currentData.course.pending;
+      const level = (p.highest_hint === 0 && p.mode === "assessment") ? 3 : 2;
+      try {
+        await api(`/api/courses/${encodeURIComponent(currentClassId)}/close`, {
+          method: "POST",
+          body: JSON.stringify({
+            goal: p.skill_id,
+            assessment: p.mode === "assessment" ? "solo" : "practice",
+            attempt_id: p.attempt_id,
+            skill_id: p.skill_id,
+            prompt: p.prompt,
+            criterion: p.criterion,
+            highest_hint: p.highest_hint,
+            level,
+            verdict: "pass",
+          }),
+        });
+        showToast("آفرین! پیشرفتت ذخیره شد 🌟", "good");
+        await loadClasses(currentClassId);
+      } catch (e) {
+        showToast(e.message, "bad");
+      }
+    }
+
+    function pickVoice(v) {
+      selectedVoice = v;
+      document.querySelectorAll(".voice-card").forEach(el => el.classList.toggle("active", el.dataset.voice === v));
+    }
+
+    function pickSpeed(s) {
+      selectedSpeed = s;
+      document.querySelectorAll(".speed-btn").forEach(el => el.classList.toggle("active", parseFloat(el.dataset.speed) === s));
+    }
+
+    async function readAloud(text) {
+      const clean = text.replace(/`/g, "");
+      await synthesizeAndPlay(clean);
+    }
+
+    async function speakText() {
+      const text = document.getElementById("voiceText").value.trim();
+      if (!text) { showToast("اول یک متن بنویس!", "bad"); return; }
+      await synthesizeAndPlay(text);
+    }
+
+    async function synthesizeAndPlay(text) {
+      const btn = document.getElementById("playVoiceBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ در حال آماده کردن صدا...";
+      showToast("صدای معلم در حال آماده شدن است...");
+      try {
+        const resp = await fetch("/api/tts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text, voice: selectedVoice, speed: selectedSpeed }),
+        });
+        if (!resp.ok) {
+          const e = await resp.json();
+          throw new Error(e.error || "خطا در پخش صدا");
+        }
+        const blob = await resp.blob();
+        const url = URL.createObjectURL(blob);
+        const audio = document.getElementById("audioPlayer");
+        audio.src = url;
+        await audio.play().catch(() => {});
+        showToast("در حال پخش صدای معلم 🔊", "good");
+      } catch (e) {
+        showToast(e.message, "bad");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "▶ پخش صدا";
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      }[m]));
+    }
+
+    loadClasses();
+  </script>
+</body>
+</html>

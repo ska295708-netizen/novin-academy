@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "novin-academy"
+version = "0.1.0"
+description = "Self-contained AI tutoring framework with structured JSON state, local MCP server, Web UI, and offline bilingual (Persian + English) TTS powered by tiny-ava v2."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "onnxruntime>=1.18.0",
+    "numpy>=1.26.0",
+]
+
+[project.scripts]
+novin-tts = "voice.cli:main"
+novin-web = "web.server:main"
+novin-mcp = "novin_mcp:main"
+
+[tool.setuptools.packages.find]
+include = ["core*", "voice*", "web*"]
